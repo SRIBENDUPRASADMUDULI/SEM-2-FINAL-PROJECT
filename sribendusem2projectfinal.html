@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YONRO | Pure Basic CSS Luxury Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #FAFAFA;
+            color: #1a1a1a;
+            padding-top: 140px;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 50;
+            border-bottom: 1px solid #f0f0f0;
+            background-color: #ffffff;
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 48px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+            color: #000000;
+        }
+
+        .logo-circle {
+            width: 40px;
+            height: 40px;
+            background-color: #000000;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .developer-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: #d97706;
+            background-color: #fef3c7;
+            padding: 8px 16px;
+            border-radius: 9999px;
+            border: 1px solid #fde68a;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: #9ca3af;
+            cursor: pointer;
+            margin-left: 48px;
+        }
+
+        nav button:hover, nav button.active {
+            color: #000000;
+        }
+
+        .hero-section {
+            position: relative;
+            height: 65vh;
+            min-height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 48px;
+            background-color: #111827;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.55;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: #ffffff;
+            margin-bottom: 48px;
+        }
+
+        .hero-title span {
+            font-weight: 600;
+        }
+
+        .search-box {
+            background-color: #ffffff;
+            border-radius: 24px;
+            padding: 24px 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            max-width: 650px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            text-align: left;
+        }
+
+        .search-field {
+            padding: 0 16px;
+        }
+
+        .search-field-right {
+            padding: 0 16px;
+            border-left: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search-label {
+            display: block;
+            font-size: 10px;
+            font-weight: bold;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .search-input {
+            width: 100%;
+            font-size: 16px;
+            background: transparent;
+            border: none;
+            outline: none;
+            margin-top: 12px;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 12px;
+            font-weight: 300;
+        }
+
+        .action-text {
+            display: block;
+            font-size: 14px;
+            color: #1f2937;
+            margin-top: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .search-btn {
+            width: 64px;
+            height: 64px;
+            background-color: #000000;
+            color: #ffffff;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-btn:hover {
+            background-color: #d97706;
+        }
+
+        .portfolio-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 112px 48px;
+        }
+
+        .section-title {
+            font-size: 30px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 56px;
+            color: #1f2937;
+        }
+
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            column-gap: 40px;
+            row-gap: 80px;
+        }
+
+        @media (max-width: 768px) {
+            .property-grid { grid-template-columns: repeat(2, 1fr); }
+            .search-box { grid-template-columns: 1fr; gap: 24px; }
+            .search-field-right { border-left: none; }
+            .developer-tag { display: none; }
+        }
+        @media (max-width: 480px) {
+            .property-grid { grid-template-columns: 1fr; }
+        }
+
+        .property-card {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            background-color: #e5e7eb;
+            border-radius: 1.5rem;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .static-img {
+            position: relative;
+            z-index: 2;
+            opacity: 1;
+        }
+
+        .hover-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            opacity: 0;
+        }
+
+        .property-card:hover .static-img {
+            opacity: 0;
+        }
+
+        .property-card:hover .hover-img {
+            opacity: 1;
+        }
+
+        .card-details {
+            margin-top: 24px;
+            padding: 0 4px;
+        }
+
+        .card-row-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+        }
+
+        .card-location {
+            font-size: 12px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 8px;
+        }
+
+        .card-price {
+            font-size: 20px;
+            font-weight: 600;
+            color: #000000;
+            border-top: 1px solid #f3f4f6;
+            margin-top: 12px;
+            padding-top: 12px;
+        }
+
+        .card-price span {
+            font-size: 12px;
+            color: #9ca3af;
+            font-weight: 400;
+        }
+
+        .not-found-container {
+            display: none;
+            text-align: center;
+            padding: 112px 0;
+            color: #9ca3af;
+        }
+
+        .not-found-container i {
+            font-size: 36px;
+            opacity: 0.25;
+            margin-bottom: 16px;
+        }
+
+        .not-found-main {
+            font-size: 24px;
+            font-weight: 300;
+            color: #374151;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .not-found-sub {
+            font-size: 14px;
+            opacity: 0.7;
+            max-width: 400px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" onclick="event.preventDefault(); filterNav('all');" class="logo">
+                <span class="logo-circle">Y</span>
+                YONRO
+            </a>
+            
+            <div class="developer-tag">
+                Made by Sribendu Prasad Muduli
+            </div>
+
+            <nav>
+                <button onclick="filterNav('all')" class="active">Explore</button>
+                <button onclick="filterNav('villa')">Villas</button>
+                <button onclick="filterNav('experience')">Experiences</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=80" class="hero-bg" alt="Background">
+            
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Find Yourself in <span>Bespoke Luxury</span>
+                </h1>
+                
+                <div class="search-box">
+                    <div class="search-field">
+                        <label class="search-label">Where to?</label>
+                        <input id="destInput" type="text" autocomplete="off" placeholder="Utah, Iceland, France, Greece..." class="search-input">
+                    </div>
+                    <div class="search-field-right">
+                        <div>
+                            <label class="search-label">Action</label>
+                            <span class="action-text">Filter Stays</span>
+                        </div>
+                        <button onclick="searchDestination()" class="search-btn">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="portfolio-section">
+            <h2 id="collectionTitle" class="section-title">Featured Collections</h2>
+            
+            <div id="notFoundMessage" class="not-found-container">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <p class="not-found-main">No luxury estates match your parameters.</p>
+                <p class="not-found-sub">Refine query search inputs using structural items like 'Utah', 'Iceland', 'France', 'Greece', 'Morocco', or 'Norway'.</p>
+            </div>
+
+            <div id="propertyGrid" class="property-grid">
+                
+                <div id="card-utah" data-type="villa" class="property-card">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80" class="static-img" alt="Property">
+                        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWw0eDR5bnpyejJubWF5NXA1MDl4cTFjdms5NGp0NmZrbjZqbzQxNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/LwsCiZP9RI8UM/giphy.gif" class="hover-img" alt="Preview">
+                    </div>
+                    <div class="card-details">
+                        <div class="card-row-top"><h3>Amangiri-Inspired Estate</h3><span>★ 4.98</span></div>
+                        <p class="card-location">Canyon Point, Utah</p>
+                        <p class="card-price">$2,450 <span>/ night</span></p>
+                    </div>
+                </div>
+
+                <div id="card-iceland" data-type="villa" class="property-card">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=600&q=80" class="static-img" alt="Property">
+                        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3hmdTZwMzRvNTh2NXh6ZnYwMHZ6dHcwZ3ZkaWRpazRwaG1ndzhzYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/26u4b45b8KlgAB7iM/giphy.gif" class="hover-img" alt="Preview">
+                    </div>
+                    <div class="card-details">
+                        <div class="card-row-top"><h3>The Glass Pavilion</h3><span>★ 4.95</span></div>
+                        <p class="card-location">Reykjavík, Iceland</p>
+                        <p class="card-price">$1,890 <span>/ night</span></p>
+                    </div>
+                </div>
+
+                <div id="card-france" data-type="villa" class="property-card">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80" class="static-img" alt="Property">
+                        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZHhkaWhhbno3bXNkbzMxa2RtcXgzZXh4eDlhbHA3OTY0djhveWNsayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o7TKyO4LOv3O9KscU/giphy.gif" class="hover-img" alt="Preview">
+                    </div>
+                    <div class="card-details">
+                        <div class="card-row-top"><h3>Villa Nouvelle Azure</h3><span>★ 4.99</span></div>
+                        <p class="card-location">Côte d'Azur, France</p>
+                        <p class="card-price">$3,200 <span>/ night</span></p>
+                    </div>
+                </div>
+
+                <div id="card-greece" data-type="villa" class="property-card">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=600&q=80" class="static-img" alt="Property">
+                        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNWY0cmpxejNldml1YmEyaXZscGtzMmxsYTJtNzBjcXptYWV2aGJpMiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kPIs85wMT83v2/giphy.gif" class="hover-img" alt="Preview">
+                    </div>
+                    <div class="card-details">
+                        <div class="card-row-top"><h3>The Obsidian Cliff-edge</h3><span>★ 4.97</span></div>
+                        <p class="card-location">Santorini, Greece</p>
+                        <p class="card-price">$4,100 <span>/ night</span></p>
+                    </div>
+                </div>
+
+                <div id="card-morocco" data-type="experience" class="property-card">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=600&q=80" class="static-img" alt="Property">
+                        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNDloNWFwdWNna3h1bnoxN2phYWh2eTYxeXUzcjUxa28weDBuOHhody&ep=v1_internal_images_gif_by_id&ct=g&id=l0ExhcMhm6m3rL2iQ/giphy.gif" class="hover-img" alt="Preview">
+                    </div>
+                    <div class="card-details">
+                        <div class="card-row-top"><h3>Marrakesh Sanctuary Riad</h3><span>★ 4.91</span></div>
+                        <p class="card-location">Marrakesh, Morocco</p>
+                        <p class="card-price">$1,450 <span>/ night</span></p>
+                    </div>
+                </div>
+
+                <div id="card-norway" data-type="experience" class="property-card">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&q=80" class="static-img" alt="Property">
+                        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIyb2Y1aHBpdm15bjg4Z29zOHIwaHpjNm4zd3lydWFrcW1sMHRmNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/X6WnnasKAzVbW/giphy.gif" class="hover-img" alt="Preview">
+                    </div>
+                    <div class="card-details">
+                        <div class="card-row-top"><h3>Nordic A-Frame Haven</h3><span>★ 4.88</span></div>
+                        <p class="card-location">Bergen, Norway</p>
+                        <p class="card-price">$980 <span>/ night</span></p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function filterNav(selectedType) {
+            var allCards = document.querySelectorAll('.property-card');
+            var notFound = document.getElementById('notFoundMessage');
+            var heading = document.getElementById('collectionTitle');
+
+            notFound.style.display = "none";
+            document.getElementById('destInput').value = "";
+
+            if (selectedType === 'villa') {
+                heading.innerText = "Luxury Villas";
+            } else if (selectedType === 'experience') {
+                heading.innerText = "Bespoke Experiences";
+            } else {
+                heading.innerText = "Featured Collections";
+            }
+
+            for (var i = 0; i < allCards.length; i++) {
+                var cardType = allCards[i].getAttribute('data-type');
+                if (selectedType === 'all' || cardType === selectedType) {
+                    allCards[i].style.display = "flex";
+                } else {
+                    allCards[i].style.display = "none";
+                }
+            }
+        }
+
+        function searchDestination() {
+            var inputText = document.getElementById('destInput').value.toLowerCase();
+            
+            var utahCard = document.getElementById('card-utah');
+            var icelandCard = document.getElementById('card-iceland');
+            var franceCard = document.getElementById('card-france');
+            var greeceCard = document.getElementById('card-greece');
+            var moroccoCard = document.getElementById('card-morocco');
+            var norwayCard = document.getElementById('card-norway');
+            var notFound = document.getElementById('notFoundMessage');
+            document.getElementById('collectionTitle').innerText = "Featured Collections";
+
+            utahCard.style.display = "block";
+            icelandCard.style.display = "block";
+            franceCard.style.display = "block";
+            greeceCard.style.display = "block";
+            moroccoCard.style.display = "block";
+            norwayCard.style.display = "block";
+            notFound.style.display = "none";
+
+            if (inputText !== "") {
+                if (inputText.includes("utah") === false) { utahCard.style.display = "none"; }
+                if (inputText.includes("iceland") === false) { icelandCard.style.display = "none"; }
+                if (inputText.includes("france") === false) { franceCard.style.display = "none"; }
+                if (inputText.includes("greece") === false) { greeceCard.style.display = "none"; }
+                if (inputText.includes("morocco") === false) { moroccoCard.style.display = "none"; }
+                if (inputText.includes("norway") === false) { norwayCard.style.display = "none"; }
+
+                if (
+                    utahCard.style.display === "none" && 
+                    icelandCard.style.display === "none" && 
+                    franceCard.style.display === "none" &&
+                    greeceCard.style.display === "none" &&
+                    moroccoCard.style.display === "none" &&
+                    norwayCard.style.display === "none"
+                ) {
+                    notFound.style.display = "block";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
